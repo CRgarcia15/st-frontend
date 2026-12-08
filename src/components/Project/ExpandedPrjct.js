@@ -37,10 +37,11 @@ function ExpandedPrct() {
         },
       });
 
-      if (res.ok) {
+      if (res.status === 200) {
+        console.log("Project deleted successfully");
         navigate("/User/userProjects");
       } else {
-        console.error("Failed to delete project");
+        console.error("Failed to delete project", res.status);
       }
     } catch (error) {
       console.error("Error deleting project:", error);
